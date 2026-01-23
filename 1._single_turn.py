@@ -4,6 +4,8 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from config import OPENAI_MODEL
+
 
 def main():
     load_dotenv()
@@ -12,8 +14,7 @@ def main():
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY not set")
 
-    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-
+    model = os.getenv("OPENAI_MODEL", OPENAI_MODEL)
     client = OpenAI(api_key=api_key)
 
     print("Type 'exit' or 'quit' to end the session.\n")

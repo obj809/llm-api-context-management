@@ -1,19 +1,23 @@
 # 2._full_context.py
 
+# 2._full_context.py
+
 import os
 import json
 from dotenv import load_dotenv
 from openai import OpenAI
 
+from config import OPENAI_MODEL
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 CONTEXT_FILE = os.path.join(BASE_DIR, "context.json")
 
 
-def load_messages(file_path, system_prompt):
+def load_messages(file_path):
     if os.path.exists(file_path):
         with open(file_path, "r") as f:
             return json.load(f)
-    return [{"role": "system", "content": system_prompt}]
+    return []
 
 
 def save_messages(file_path, messages):
@@ -33,7 +37,7 @@ def main():
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY not set")
 
-    model = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+    model = os.getenv("OPENAI_MODEL", OPENAI_MODEL)
     client = OpenAI(api_key=api_key)
 
     print("Type 'exit' or 'quit' to end the session.")
@@ -48,9 +52,7 @@ def main():
                 break
 
             if user_input.lower() == "clear":
-                save_messages(
-                    CONTEXT_FILE, [],
-                )
+                save_messages(CONTEXT_FILE, [])
                 print("Context cleared.\n")
                 continue
 
@@ -67,7 +69,7 @@ def main():
             )
 
             assistant_text = response.output_text or ""
-            print(assistant_text)
+            print(f"Assistant: {assistant_text}")
             print()
 
             messages.append({"role": "assistant", "content": assistant_text})
@@ -79,6 +81,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 # python 2._full_context.py
