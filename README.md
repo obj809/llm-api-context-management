@@ -64,3 +64,11 @@ Each request is processed independently and contains no memory of previous calls
 All conversational “memory” in this project is created by controlling which messages are sent with each API call.
 
 ---
+
+## Intended Audience
+
+This project is intended for:
+
+- Beginners learning how LLM APIs work
+- Developers experimenting with system prompts
+- Anyone curious about context windows and memory behavior
