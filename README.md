@@ -20,7 +20,7 @@ This project demonstrates different API interaction patterns with increasing lev
 ---
 
 ### Full Context  
-**File:** `2._full_context.py`
+`2._full_context.py`
 
 - Stores the entire conversation locally
 - Sends the full conversation history with every request
@@ -29,7 +29,7 @@ This project demonstrates different API interaction patterns with increasing lev
 ---
 
 ### Rolling Context  
-**File:** `3._rolling_context.py`
+`3._rolling_context.py`
 
 - Maintains a limited, rolling window of recent messages
 - Keeps only the most recent user and assistant exchanges
@@ -38,7 +38,7 @@ This project demonstrates different API interaction patterns with increasing lev
 ---
 
 ### Summarized Content 
-**File:** `4._summarized_content.py`
+`4._summarized_content.py`
 
 - Generates a single paragraph summary of the example conversation
 - Stores the summary in context.json and reuses it on each request
@@ -47,7 +47,7 @@ This project demonstrates different API interaction patterns with increasing lev
 ---
 
 ### Structured State
-**File:** `5._structured_state.py`
+`5._structured_state.py`
 
 - Extracts a structured JSON state from the example conversation
 - Stores the state in context.json and reuses it on each request
