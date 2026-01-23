@@ -42,7 +42,9 @@ This project demonstrates different API interaction patterns with increasing lev
 ### Summarized Content 
 **File:** `4._summarized_content.py`
 
-- 
+- Generates a single paragraph summary of the example conversation
+- Stores the summary in context.json and reuses it on each request
+- Provides compressed context without replaying the full conversation
 
 ---
 
@@ -51,7 +53,9 @@ This project demonstrates different API interaction patterns with increasing lev
 ### Structured State
 **File:** `5._structured_state.py`
 
-- 
+- Extracts a structured JSON state from the example conversation
+- Stores the state in context.json and reuses it on each request
+- Provides machine-readable context without conversational history
 
 ---
 

@@ -1,5 +1,7 @@
 # 5._structured_state.py
 
+# 5._structured_state.py
+
 import os
 import json
 from dotenv import load_dotenv
@@ -16,6 +18,7 @@ def load_state():
     ctx = load_context_file(CONTEXT_FILE)
     s = ctx.get("structured_state", {})
     return s if isinstance(s, dict) else {}
+
 
 def save_state(state: dict):
     ctx = load_context_file(CONTEXT_FILE)
@@ -62,7 +65,8 @@ def build_state_from_conversation(client: OpenAI, model: str) -> dict:
         return json.loads(raw)
     except json.JSONDecodeError as e:
         raise RuntimeError(f"Model did not return valid JSON.\nRaw output:\n{raw}") from e
-    
+
+
 def load_context_file(file_path: str) -> dict:
     if os.path.exists(file_path):
         with open(file_path, "r") as f:
@@ -76,10 +80,10 @@ def load_context_file(file_path: str) -> dict:
         "structured_state": {},
     }
 
+
 def save_context_file(file_path: str, data: dict) -> None:
     with open(file_path, "w") as f:
         json.dump(data, f, indent=2)
-
 
 
 def main():
@@ -109,6 +113,12 @@ def main():
             if user_input.lower() in {"exit", "quit"}:
                 print("Goodbye!")
                 break
+
+            if user_input.lower() == "clear":
+                save_state({})
+                state = {}
+                print("Context cleared.\n")
+                continue
 
             if not user_input:
                 print("Please enter a message.\n")

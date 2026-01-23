@@ -88,6 +88,12 @@ def main():
             if user_input.lower() in {"exit", "quit"}:
                 print("Goodbye!")
                 break
+            
+            if user_input.lower() == "clear":
+                save_summary("")
+                conversation_summary = ""
+                print("Context cleared.\n")
+                continue
 
             if not user_input:
                 print("Please enter a message.\n")

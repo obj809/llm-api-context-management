@@ -16,8 +16,7 @@ pip freeze > requirements.txt
 
 pip install -r requirements.txt
 
-
-## Run Commands
+## run commands
 
 python3 1._single_turn.py
 
