@@ -59,6 +59,7 @@ This project demonstrates different API interaction patterns with increasing lev
 ## Notes on Context
 
 The language model API is stateless.  
+
 Each request is processed independently and contains no memory of previous calls unless prior messages are included in the request.
 
 All conversational “memory” in this project is created by controlling which messages are sent with each API call.
