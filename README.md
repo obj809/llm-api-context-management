@@ -11,7 +11,7 @@ The goal of this project is to make context handling explicit, simple, and easy 
 This project demonstrates different API interaction patterns with increasing levels of context handling.
 
 ### Single-Turn  
-**File:** `1._single_turn.py`
+`1._single_turn.py`
 
 - Sends a single API call with a system prompt and one user message
 - No conversation history is stored or reused
