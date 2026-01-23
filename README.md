@@ -2,7 +2,7 @@
 
 ## Description
 
-A collection of simple examples demonstrating different approaches for managing context through API calls when working with large language models.
+A collection demonstrating practical approaches to managing context in LLM API interactions.
 
 The goal of this project is to make context handling explicit, simple, and easy to reason about.
 
