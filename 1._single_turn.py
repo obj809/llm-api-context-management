@@ -33,17 +33,27 @@ def main():
         response = client.responses.create(
             model=model,
             input=[
-                {"role": "user", "content": user_input},
+                {
+                    "role": "system",
+                    "content": (
+                        "SYSTEM PROMPT:\n"
+                        "At the start of every response, write the line:\n"
+                        "(CONTEXT INCLUDED) - Assistant: "
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": user_input,
+                },
             ],
         )
 
-        print(response.output_text)
+        print(f"{response.output_text or ''}")
         print()
 
 
 if __name__ == "__main__":
     main()
-
 
 
 # python 1._single_turn.py
