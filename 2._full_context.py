@@ -1,7 +1,5 @@
 # 2._full_context.py
 
-# 2._full_context.py
-
 import os
 import json
 from dotenv import load_dotenv
@@ -14,20 +12,36 @@ CONTEXT_FILE = os.path.join(BASE_DIR, "context.json")
 
 
 def load_messages(file_path):
-    if os.path.exists(file_path):
-        with open(file_path, "r") as f:
-            return json.load(f)
-    return []
-
+    ctx = load_context_file(file_path)
+    msgs = ctx.get("full_context_messages", [])
+    return msgs if isinstance(msgs, list) else []
 
 def save_messages(file_path, messages):
-    with open(file_path, "w") as f:
-        json.dump(messages, f, indent=2)
+    ctx = load_context_file(file_path)
+    ctx["full_context_messages"] = messages
+    save_context_file(file_path, ctx)
 
 
 def delete_context_file(file_path):
     if os.path.exists(file_path):
         os.remove(file_path)
+        
+def load_context_file(file_path: str) -> dict:
+    if os.path.exists(file_path):
+        with open(file_path, "r") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    return {
+        "full_context_messages": [],
+        "rolling_context_messages": [],
+        "conversation_summary": "",
+        "structured_state": {},
+    }
+
+def save_context_file(file_path: str, data: dict) -> None:
+    with open(file_path, "w") as f:
+        json.dump(data, f, indent=2)
 
 
 def main():

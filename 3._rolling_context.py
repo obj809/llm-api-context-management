@@ -12,20 +12,38 @@ CONTEXT_FILE = os.path.join(BASE_DIR, "context.json")
 
 
 def load_messages():
-    if os.path.exists(CONTEXT_FILE):
-        with open(CONTEXT_FILE, "r") as f:
-            return json.load(f)
-    return []
-
+    ctx = load_context_file(CONTEXT_FILE)
+    msgs = ctx.get("rolling_context_messages", [])
+    return msgs if isinstance(msgs, list) else []
 
 def save_messages(messages):
-    with open(CONTEXT_FILE, "w") as f:
-        json.dump(messages, f, indent=2)
+    ctx = load_context_file(CONTEXT_FILE)
+    ctx["rolling_context_messages"] = messages
+    save_context_file(CONTEXT_FILE, ctx)
+
 
 
 def delete_context():
     if os.path.exists(CONTEXT_FILE):
         os.remove(CONTEXT_FILE)
+        
+def load_context_file(file_path: str) -> dict:
+    if os.path.exists(file_path):
+        with open(file_path, "r") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    return {
+        "full_context_messages": [],
+        "rolling_context_messages": [],
+        "conversation_summary": "",
+        "structured_state": {},
+    }
+
+def save_context_file(file_path: str, data: dict) -> None:
+    with open(file_path, "w") as f:
+        json.dump(data, f, indent=2)
+
 
 
 def main():
@@ -71,7 +89,7 @@ def main():
             )
 
             assistant_text = response.output_text or ""
-            print(assistant_text)
+            print(f"Assistant: {assistant_text}")
             print()
 
             updated_messages = previous_messages + [

@@ -13,21 +13,37 @@ CONTEXT_FILE = os.path.join(BASE_DIR, "context.json")
 
 
 def load_summary():
-    if os.path.exists(CONTEXT_FILE):
-        with open(CONTEXT_FILE, "r") as f:
-            data = json.load(f)
-            return data.get("conversation_summary", "")
-    return ""
-
+    ctx = load_context_file(CONTEXT_FILE)
+    s = ctx.get("conversation_summary", "")
+    return s if isinstance(s, str) else ""
 
 def save_summary(conversation_summary: str):
-    with open(CONTEXT_FILE, "w") as f:
-        json.dump({"conversation_summary": conversation_summary}, f, indent=2)
+    ctx = load_context_file(CONTEXT_FILE)
+    ctx["conversation_summary"] = conversation_summary
+    save_context_file(CONTEXT_FILE, ctx)
 
 
 def delete_context():
     if os.path.exists(CONTEXT_FILE):
         os.remove(CONTEXT_FILE)
+        
+def load_context_file(file_path: str) -> dict:
+    if os.path.exists(file_path):
+        with open(file_path, "r") as f:
+            data = json.load(f)
+            if isinstance(data, dict):
+                return data
+    return {
+        "full_context_messages": [],
+        "rolling_context_messages": [],
+        "conversation_summary": "",
+        "structured_state": {},
+    }
+
+def save_context_file(file_path: str, data: dict) -> None:
+    with open(file_path, "w") as f:
+        json.dump(data, f, indent=2)
+
 
 
 def main():
@@ -39,8 +55,7 @@ def main():
 
     model = os.getenv("OPENAI_MODEL", OPENAI_MODEL)
     client = OpenAI(api_key=api_key)
-
-    # 1) Load or generate the summary once
+    
     conversation_summary = load_summary()
 
     if not conversation_summary:
@@ -100,7 +115,6 @@ def main():
             print()
 
     finally:
-        # Always delete context.json when exiting the CLI
         delete_context()
 
 
