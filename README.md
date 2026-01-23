@@ -37,16 +37,12 @@ This project demonstrates different API interaction patterns with increasing lev
 
 ---
 
----
-
 ### Summarized Content 
 **File:** `4._summarized_content.py`
 
 - Generates a single paragraph summary of the example conversation
 - Stores the summary in context.json and reuses it on each request
 - Provides compressed context without replaying the full conversation
-
----
 
 ---
 
@@ -68,11 +64,3 @@ Each request is processed independently and contains no memory of previous calls
 All conversational “memory” in this project is created by controlling which messages are sent with each API call.
 
 ---
-
-## Intended Audience
-
-This project is intended for:
-
-- Beginners learning how LLM APIs work
-- Developers experimenting with system prompts
-- Anyone curious about context windows and memory behavior
