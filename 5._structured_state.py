@@ -1,7 +1,5 @@
 # 5._structured_state.py
 
-# 5._structured_state.py
-
 import os
 import json
 from dotenv import load_dotenv
